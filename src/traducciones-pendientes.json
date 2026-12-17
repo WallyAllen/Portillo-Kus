@@ -1,3 +1,13 @@
 {
-  "pendientes": {}
+  "pendientes": {
+    "ciudadania.step3": {
+      "fecha": "2026-12-17T20:14:25.840Z",
+      "viejo": {
+        "en": "3. Presentación y seguimiento del expediente.",
+        "pt": "3. Presentación y seguimiento del expediente.",
+        "ru": "3. Presentación y seguimiento del expediente.",
+        "zh": "3. Presentación y seguimiento del expediente."
+      }
+    }
+  }
 }
