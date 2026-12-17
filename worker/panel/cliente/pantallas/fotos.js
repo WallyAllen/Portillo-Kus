@@ -15,7 +15,7 @@ function tarjeta({ foto, estado, fotos, alCambiar }) {
   const actual = crear('img', 'foto-actual');
   actual.addEventListener('error', () => { actual.hidden = true; });
   const reglas = { largo: fotos.largoDescripcion, atributo: true };
-  const fila = campo({ etiqueta: 'Descripción de la foto nueva', largo: reglas.largo, ayuda: '' });
+  const fila = campo({ etiqueta: 'Descripción de la foto nueva', largo: reglas.largo, ayuda: 'La de ahora:' }); // Texto no vacío: con '' campo() no crea la nota y refrescar() falla.
   fila.nodo.hidden = true;
   const ayuda = fila.nodo.querySelector('.campo-ayuda');
   const descripcion = () => leerClave(estado.datos, foto.clave);
