@@ -1,3 +1,31 @@
 {
-  "pendientes": {}
+  "pendientes": {
+    "hero.sub": {
+      "fecha": "2026-12-17T19:51:55.158Z",
+      "viejo": {
+        "en": "Patrocinio en ciudadanía, residencias y visas. Más de 1.200 expedientes de ciudadanía resueltos favorablemente desde 2020.",
+        "pt": "Patrocinio en ciudadanía, residencias y visas. Más de 1.200 expedientes de ciudadanía resueltos favorablemente desde 2020.",
+        "ru": "Patrocinio en ciudadanía, residencias y visas. Más de 1.200 expedientes de ciudadanía resueltos favorablemente desde 2020.",
+        "zh": "Patrocinio en ciudadanía, residencias y visas. Más de 1.200 expedientes de ciudadanía resueltos favorablemente desde 2020."
+      }
+    },
+    "ciudadania.text": {
+      "fecha": "2026-12-17T19:51:55.158Z",
+      "viejo": {
+        "en": "Patrocinamos tu carta de ciudadanía de principio a fin. Desde 2020 resolvimos favorablemente más de 1.200 expedientes, y también gestionamos ciudadanías italianas y españolas.",
+        "pt": "Patrocinamos tu carta de ciudadanía de principio a fin. Desde 2020 resolvimos favorablemente más de 1.200 expedientes, y también gestionamos ciudadanías italianas y españolas.",
+        "ru": "Patrocinamos tu carta de ciudadanía de principio a fin. Desde 2020 resolvimos favorablemente más de 1.200 expedientes, y también gestionamos ciudadanías italianas y españolas.",
+        "zh": "Patrocinamos tu carta de ciudadanía de principio a fin. Desde 2020 resolvimos favorablemente más de 1.200 expedientes, y también gestionamos ciudadanías italianas y españolas."
+      }
+    },
+    "ciudadania.step4": {
+      "fecha": "2026-12-17T19:51:55.158Z",
+      "viejo": {
+        "en": "4. Acompañamiento hasta la jura.",
+        "pt": "4. Acompañamiento hasta la jura.",
+        "ru": "4. Acompañamiento hasta la jura.",
+        "zh": "4. Acompañamiento hasta la jura."
+      }
+    }
+  }
 }
