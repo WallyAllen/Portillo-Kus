@@ -31,7 +31,7 @@
   },
   "mobile": {
     "wa_cta": "Escribir por WhatsApp",
-    "hours": "Lunes a viernes de 10:30 a 18 h"
+    "hours": "Lunes a viernes de 10:30 Hs. a 18:00 Hs."
   },
   "hero": {
     "img_alt": "Vista de Diagonal Norte (Av. Roque Sáenz Peña), a pasos del estudio, con el Obelisco al fondo",
@@ -205,7 +205,7 @@
     "card1_title": "Portillo Kus & Asociados",
     "card1_badge": "Acceso para silla de ruedas",
     "card1_address": "Edificio Miguel Bencich — Av. Pte. Roque Sáenz Peña 616, piso 4, oficina 403, C1035, CABA",
-    "card1_hours": "Lunes a viernes de 10:30 a 18 h",
+    "card1_hours": "Lunes a viernes de 10:30 Hs. a 18:00 Hs.",
     "wa": "WhatsApp",
     "wa_msg": "Hola, quiero hacer una consulta con el estudio.",
     "call": "Llamar",
@@ -222,7 +222,7 @@
     "disclaimer": "Portillo Kus & Asociados es un estudio jurídico privado. No es un organismo oficial ni tiene vínculo con el Estado argentino.",
     "rights": "© {year} Portillo Kus & Asociados · Estudio Jurídico",
     "address": "Edificio Miguel Bencich — Av. Pte. Roque Sáenz Peña 616, piso 4, of. 403, C1035, CABA",
-    "hours": "Lunes a viernes de 10:30 a 18 h",
+    "hours": "Lunes a viernes de 10:30 Hs. a 18:00 Hs. ",
     "privacy_label": "Privacidad"
   },
   "privacy": {
