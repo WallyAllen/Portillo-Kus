@@ -31,13 +31,13 @@
   },
   "mobile": {
     "wa_cta": "Message us on WhatsApp",
-    "hours": "Lunes a viernes de 10:30 Hs. a 18:00 Hs."
+    "hours": "Monday to Friday, 10:30 am to 6 pm"
   },
   "hero": {
     "img_alt": "View of Diagonal Norte (Av. Roque Sáenz Peña), steps from the firm, with the Obelisk in the background",
     "eyebrow": "LAW FIRM · MICROCENTRO, BUENOS AIRES",
     "title": "Secure your Argentine citizenship with us",
-    "sub": "Patrocinio en Ciudadanía Argentina. Residencias Mercosur y Extra Mercosur. Visas Consulares. Más de 1.200 expedientes de Ciudadanía Argentina resueltos favorablemente desde junio de 2020",
+    "sub": "Legal representation for Argentine Citizenship. Mercosur and non-Mercosur residence applications. Consular visas. Over 1,200 Argentine Citizenship cases resolved favourably since June 2020",
     "cta_primary": "Contact us on WhatsApp",
     "cta_primary_msg": "Hello, I would like advice on my Argentine citizenship application.",
     "cta_secondary": "How the process works",
@@ -72,11 +72,11 @@
   "ciudadania": {
     "eyebrow": "ARGENTINE CITIZENSHIP",
     "title": "We guide you through the whole process",
-    "text": "Patrocinamos tu Solicitud de Carta de de Ciudadanía Argentina de principio a fin. Desde junio 2020 resolvimos favorablemente más de 1.200 expedientes, y adicionalmente derivamos gestiones de Ciudadanías Italianas y Españolas",
-    "step1": "1. Consulta inicial, por videollamada (Google Meet, WhatsApp Web). Consulta presencial en nuestra oficina",
-    "step2": "2. Preparación de la documentación y del escrito de la demanda",
-    "step3": "Filing with the courts and monitoring the progress of your case",
-    "step4": "4. Supervisión e impulso del expediente hasta el turno de Juramentación de la Carta de Ciudadanía Argentina",
+    "text": "We provide legal representation for your Argentine Citizenship application (carta de ciudadanía) from start to finish. Since June 2020 we have resolved over 1,200 cases favourably, and we also refer Italian and Spanish citizenship applications",
+    "step1": "1. Initial consultation by video call (Google Meet, WhatsApp Web). In-person consultation at our office",
+    "step2": "2. Preparing the documentation and drafting the court petition",
+    "step3": "3. Filing with the courts and monitoring the progress of your case",
+    "step4": "4. Monitoring and moving your case file forward until your appointment for the Argentine Citizenship oath ceremony",
     "cta": "Ask about my citizenship",
     "cta_msg": "Hello, I would like advice on my Argentine citizenship application.",
     "photo_alt": "Dr. Portillo with a client and their Argentine certificate of naturalisation, in front of the Palacio de Tribunales"
@@ -205,7 +205,7 @@
     "card1_title": "Portillo Kus & Asociados",
     "card1_badge": "Wheelchair accessible",
     "card1_address": "Edificio Miguel Bencich — Av. Pte. Roque Sáenz Peña 616, 4th floor, office 403, C1035, Buenos Aires",
-    "card1_hours": "Lunes a viernes de 10:30 Hs. a 18:00 Hs.",
+    "card1_hours": "Monday to Friday, 10:30 am to 6 pm",
     "wa": "WhatsApp",
     "wa_msg": "Hello, I would like to discuss a legal matter with the firm.",
     "call": "Call",
@@ -222,7 +222,7 @@
     "disclaimer": "Portillo Kus & Asociados is a private law firm. It is not a government body and is not affiliated with the Argentine State.",
     "rights": "© {year} Portillo Kus & Asociados · Law Firm",
     "address": "Edificio Miguel Bencich — Av. Pte. Roque Sáenz Peña 616, 4th floor, office 403, C1035, Buenos Aires",
-    "hours": "Lunes a viernes de 10:30 Hs. a 18:00 Hs.",
+    "hours": "Monday to Friday, 10:30 am to 6 pm",
     "privacy_label": "Privacy"
   },
   "privacy": {

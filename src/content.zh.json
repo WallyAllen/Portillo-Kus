@@ -31,13 +31,13 @@
   },
   "mobile": {
     "wa_cta": "通过 WhatsApp 联系",
-    "hours": "Lunes a viernes de 10:30 Hs. a 18:00 Hs."
+    "hours": "周一至周五 10:30–18:00"
   },
   "hero": {
     "img_alt": "北斜街（Av. Roque Sáenz Peña）街景，距事务所仅几步之遥，远处可见方尖碑",
     "eyebrow": "律师事务所 · 布宜诺斯艾利斯市中心",
     "title": "与我们一起，确保您获得阿根廷国籍",
-    "sub": "Patrocinio en Ciudadanía Argentina. Residencias Mercosur y Extra Mercosur. Visas Consulares. Más de 1.200 expedientes de Ciudadanía Argentina resueltos favorablemente desde junio de 2020",
+    "sub": "阿根廷国籍申请法律代理。适用 Mercosur 规则及非 Mercosur 规则的居留申请。领事签证。自 2020 年 6 月以来，已成功办结 1,200 多件阿根廷国籍案件",
     "cta_primary": "WhatsApp 咨询",
     "cta_primary_msg": "您好，我想咨询阿根廷国籍事宜。",
     "cta_secondary": "了解办理流程",
@@ -72,11 +72,11 @@
   "ciudadania": {
     "eyebrow": "阿根廷国籍",
     "title": "全程为您保驾护航",
-    "text": "Patrocinamos tu Solicitud de Carta de de Ciudadanía Argentina de principio a fin. Desde junio 2020 resolvimos favorablemente más de 1.200 expedientes, y adicionalmente derivamos gestiones de Ciudadanías Italianas y Españolas",
-    "step1": "1. Consulta inicial, por videollamada (Google Meet, WhatsApp Web). Consulta presencial en nuestra oficina",
-    "step2": "2. Preparación de la documentación y del escrito de la demanda",
-    "step3": "向法院提交申请并跟进案件进展",
-    "step4": "4. Supervisión e impulso del expediente hasta el turno de Juramentación de la Carta de Ciudadanía Argentina",
+    "text": "我们全程代理您的阿根廷国籍申请（carta de ciudadanía）。自 2020 年 6 月以来，已成功办结 1,200 多件案件；意大利和西班牙国籍申请，我们也可为您转介办理",
+    "step1": "1. 初次咨询可通过视频通话（Google Meet、WhatsApp Web）进行，也可到我们的事务所当面咨询",
+    "step2": "2. 准备申请材料并起草向法院提交的申请书",
+    "step3": "3. 向法院提交申请并跟进案件进展",
+    "step4": "4. 持续跟进并推动案件进展，直至获得阿根廷国籍宣誓仪式的预约",
     "cta": "咨询我的国籍申请",
     "cta_msg": "您好，我想咨询阿根廷国籍事宜。",
     "photo_alt": "Portillo 律师与手持阿根廷国籍证书的客户，摄于司法宫前"
@@ -205,7 +205,7 @@
     "card1_title": "Portillo Kus & Asociados",
     "card1_badge": "设有无障碍通道",
     "card1_address": "布宜诺斯艾利斯市 Av. Pte. Roque Sáenz Peña 616 号，Edificio Miguel Bencich 大厦 4 楼 403 室（邮编 C1035）",
-    "card1_hours": "Lunes a viernes de 10:30 Hs. a 18:00 Hs.",
+    "card1_hours": "周一至周五 10:30–18:00",
     "wa": "WhatsApp",
     "wa_msg": "您好，我想向贵所咨询。",
     "call": "致电",
@@ -222,7 +222,7 @@
     "disclaimer": "Portillo Kus & Asociados 是一家私人律师事务所，并非官方机构，与阿根廷政府无任何关联。",
     "rights": "© {year} Portillo Kus & Asociados · 律师事务所",
     "address": "布宜诺斯艾利斯市 Av. Pte. Roque Sáenz Peña 616 号，Edificio Miguel Bencich 大厦 4 楼 403 室（邮编 C1035）",
-    "hours": "Lunes a viernes de 10:30 Hs. a 18:00 Hs.",
+    "hours": "周一至周五 10:30–18:00",
     "privacy_label": "隐私说明"
   },
   "privacy": {

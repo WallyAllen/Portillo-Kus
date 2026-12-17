@@ -31,13 +31,13 @@
   },
   "mobile": {
     "wa_cta": "Falar pelo WhatsApp",
-    "hours": "Lunes a viernes de 10:30 Hs. a 18:00 Hs."
+    "hours": "Segunda a sexta, das 10h30 às 18h"
   },
   "hero": {
     "img_alt": "Vista da Diagonal Norte (Av. Roque Sáenz Peña), a poucos passos do escritório, com o Obelisco ao fundo",
     "eyebrow": "ESCRITÓRIO DE ADVOCACIA · MICROCENTRO, BUENOS AIRES",
     "title": "Garanta sua cidadania argentina conosco",
-    "sub": "Patrocinio en Ciudadanía Argentina. Residencias Mercosur y Extra Mercosur. Visas Consulares. Más de 1.200 expedientes de Ciudadanía Argentina resueltos favorablemente desde junio de 2020",
+    "sub": "Representação jurídica em Cidadania Argentina. Pedidos de residência pelas regras do Mercosul e para outras nacionalidades. Vistos consulares. Mais de 1.200 processos de Cidadania Argentina resolvidos favoravelmente desde junho de 2020",
     "cta_primary": "Consultar pelo WhatsApp",
     "cta_primary_msg": "Olá, gostaria de consultar sobre minha cidadania argentina.",
     "cta_secondary": "Como funciona o processo",
@@ -72,11 +72,11 @@
   "ciudadania": {
     "eyebrow": "CIDADANIA ARGENTINA",
     "title": "Acompanhamos você em todo o processo",
-    "text": "Patrocinamos tu Solicitud de Carta de de Ciudadanía Argentina de principio a fin. Desde junio 2020 resolvimos favorablemente más de 1.200 expedientes, y adicionalmente derivamos gestiones de Ciudadanías Italianas y Españolas",
-    "step1": "1. Consulta inicial, por videollamada (Google Meet, WhatsApp Web). Consulta presencial en nuestra oficina",
-    "step2": "2. Preparación de la documentación y del escrito de la demanda",
-    "step3": "Protocolo perante o Poder Judiciário e acompanhamento do processo",
-    "step4": "4. Supervisión e impulso del expediente hasta el turno de Juramentación de la Carta de Ciudadanía Argentina",
+    "text": "Oferecemos representação jurídica no seu pedido de Cidadania Argentina (carta de ciudadanía) do início ao fim. Desde junho de 2020 resolvemos favoravelmente mais de 1.200 processos e, além disso, encaminhamos pedidos de cidadania italiana e espanhola",
+    "step1": "1. Consulta inicial por videochamada (Google Meet, WhatsApp Web). Consulta presencial em nosso escritório",
+    "step2": "2. Preparação da documentação e da petição inicial",
+    "step3": "3. Protocolo perante o Poder Judiciário e acompanhamento do processo",
+    "step4": "4. Acompanhamento e impulso do processo até a data do juramento da Cidadania Argentina",
     "cta": "Consultar sobre minha cidadania",
     "cta_msg": "Olá, gostaria de consultar sobre minha cidadania argentina.",
     "photo_alt": "Dr. Portillo com um cliente e seu certificado de naturalização argentina, em frente ao Palacio de Tribunales"
@@ -205,7 +205,7 @@
     "card1_title": "Portillo Kus & Asociados",
     "card1_badge": "Acesso para cadeira de rodas",
     "card1_address": "Edificio Miguel Bencich — Av. Pte. Roque Sáenz Peña 616, 4º andar, sala 403, C1035, Buenos Aires",
-    "card1_hours": "Lunes a viernes de 10:30 Hs. a 18:00 Hs.",
+    "card1_hours": "Segunda a sexta, das 10h30 às 18h",
     "wa": "WhatsApp",
     "wa_msg": "Olá, gostaria de fazer uma consulta com o escritório.",
     "call": "Ligar",
@@ -222,7 +222,7 @@
     "disclaimer": "Portillo Kus & Asociados é um escritório de advocacia privado. Não é um órgão oficial nem tem vínculo com o Estado argentino.",
     "rights": "© {year} Portillo Kus & Asociados · Escritório de Advocacia",
     "address": "Edificio Miguel Bencich — Av. Pte. Roque Sáenz Peña 616, 4º andar, sala 403, C1035, Buenos Aires",
-    "hours": "Lunes a viernes de 10:30 Hs. a 18:00 Hs.",
+    "hours": "Segunda a sexta, das 10h30 às 18h",
     "privacy_label": "Privacidade"
   },
   "privacy": {

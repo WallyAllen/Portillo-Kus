@@ -44,6 +44,7 @@ function tarjeta(item, alGuardar) {
   const anteriores = new Set(item.idiomas.map((i) => i.viejo));
   if (anteriores.size === 1) formulario.append(bloqueDeTexto('Español anterior', item.idiomas[0].viejo));
   formulario.append(bloqueDeTexto('Español nuevo', item.nuevo));
+  formulario.append(crear('p', 'aviso-discreto', 'En cada idioma va el texto ya traducido, no el español.'));
 
   const sinTexto = !item.nuevo.trim() || item.nuevo.startsWith('[PENDIENTE]');
   if (sinTexto) {
@@ -59,11 +60,29 @@ function tarjeta(item, alGuardar) {
   boton.type = 'submit';
   formulario.append(aviso, boton);
 
+  // Pegar el español en un idioma lo da por traducido y el sitio sigue en español (pasó el 17/12/2026).
+  // Se avisa una vez; si es a propósito (un nombre propio), el segundo clic guarda igual.
+  let confirmado = '';
+  formulario.addEventListener('input', () => {
+    confirmado = '';
+    boton.textContent = 'Guardar';
+  });
   formulario.addEventListener('submit', async (evento) => {
     evento.preventDefault();
     const textos = {};
     for (const entrada of formulario.querySelectorAll('textarea')) {
       if (entrada.value.trim()) textos[entrada.dataset.codigo] = entrada.value;
+    }
+    const enEspanol = Object.keys(textos).filter((codigo) => textos[codigo].trim() === item.nuevo.trim());
+    const firma = JSON.stringify(textos);
+    if (enEspanol.length && confirmado !== firma) {
+      const nombres = enEspanol.map((codigo) => NOMBRES[codigo] ?? codigo).join(', ');
+      aviso.textContent = `En ${nombres} pegaste el mismo texto en español: así el sitio lo va a mostrar en español. `
+        + 'Pegá la traducción en cada idioma, o tocá «Guardar igual» si ese texto no se traduce.';
+      aviso.hidden = false;
+      boton.textContent = 'Guardar igual';
+      confirmado = firma;
+      return;
     }
     aviso.hidden = true;
     boton.disabled = true;
