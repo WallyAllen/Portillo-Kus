@@ -9,6 +9,15 @@
         "zh": "Lunes a viernes de 10:30 a 18 h"
       }
     },
+    "hero.title": {
+      "fecha": "2026-12-17T20:03:24.331Z",
+      "viejo": {
+        "en": "Tu Ciudadanía Argentina",
+        "pt": "Tu Ciudadanía Argentina",
+        "ru": "Tu Ciudadanía Argentina",
+        "zh": "Tu Ciudadanía Argentina"
+      }
+    },
     "hero.sub": {
       "fecha": "2026-12-17T19:51:55.158Z",
       "viejo": {
@@ -27,8 +36,35 @@
         "zh": "Patrocinamos tu carta de ciudadanía de principio a fin. Desde 2020 resolvimos favorablemente más de 1.200 expedientes, y también gestionamos ciudadanías italianas y españolas."
       }
     },
+    "ciudadania.step1": {
+      "fecha": "2026-12-17T20:03:24.331Z",
+      "viejo": {
+        "en": "1. Consulta inicial, por WhatsApp o en el estudio.",
+        "pt": "1. Consulta inicial, por WhatsApp o en el estudio.",
+        "ru": "1. Consulta inicial, por WhatsApp o en el estudio.",
+        "zh": "1. Consulta inicial, por WhatsApp o en el estudio."
+      }
+    },
+    "ciudadania.step2": {
+      "fecha": "2026-12-17T20:03:24.331Z",
+      "viejo": {
+        "en": "2. Preparación de la documentación.",
+        "pt": "2. Preparación de la documentación.",
+        "ru": "2. Preparación de la documentación.",
+        "zh": "2. Preparación de la documentación."
+      }
+    },
+    "ciudadania.step3": {
+      "fecha": "2026-12-17T20:03:24.331Z",
+      "viejo": {
+        "en": "3. Presentación y seguimiento del expediente.",
+        "pt": "3. Presentación y seguimiento del expediente.",
+        "ru": "3. Presentación y seguimiento del expediente.",
+        "zh": "3. Presentación y seguimiento del expediente."
+      }
+    },
     "ciudadania.step4": {
-      "fecha": "2026-12-17T19:51:55.158Z",
+      "fecha": "2026-12-17T20:03:24.331Z",
       "viejo": {
         "en": "4. Acompañamiento hasta la jura.",
         "pt": "4. Acompañamiento hasta la jura.",
