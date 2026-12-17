@@ -25,11 +25,10 @@
       {"archivo": "src/content.es.json", "ruta": "meta.og_image_alt", "borrar": true},
       {"archivo": "src/content.en.json", "ruta": "meta.og_image_alt", "borrar": true},
       {"archivo": "src/content.pt.json", "ruta": "meta.og_image_alt", "borrar": true}]},
-    {"nombre": "ruso y chino no se publican: el build no los mira", "espera": "ok", "cambios": [
-      {"archivo": "src/content.ru.json", "ruta": "hero.sub", "borrar": true},
-      {"archivo": "src/content.zh.json", "ruta": "hero.sub", "valor": "[PENDIENTE] x"}]},
+    {"nombre": "falta una clave en ruso", "espera": "error", "cambios": [{"archivo": "src/content.ru.json", "ruta": "hero.sub", "borrar": true}]},
+    {"nombre": "pendiente en chino cae al español", "espera": "ok", "cambios": [{"archivo": "src/content.zh.json", "ruta": "hero.sub", "valor": "[PENDIENTE] x"}]},
     {"nombre": "JSON roto en un idioma publicado", "espera": "error", "cambios": [{"archivo": "src/content.en.json", "crudo": "{ roto"}]},
-    {"nombre": "JSON roto en un idioma sin publicar", "espera": "error", "estricto": true, "cambios": [{"archivo": "src/content.ru.json", "crudo": "{ roto"}]},
+    {"nombre": "JSON roto en ruso", "espera": "error", "estricto": true, "cambios": [{"archivo": "src/content.ru.json", "crudo": "{ roto"}]},
     {"nombre": "un valor que no es texto", "espera": "error", "estricto": true, "cambios": [
       {"archivo": "src/content.es.json", "ruta": "hero.sub", "valor": 5},
       {"archivo": "src/content.en.json", "ruta": "hero.sub", "valor": 5},
@@ -101,7 +100,7 @@
     {"nombre": "publicado sin cargo en español", "espera": "error", "cambios": [{"abogados": [{"cargo": {"es": " ", "en": "Partner", "pt": "Sócia", "ru": "Партнёр", "zh": "合伙人"}}]}]},
     {"nombre": "publicado con cargo vacío en un idioma publicado cae al español", "espera": "ok", "cambios": [{"abogados": [{"cargo": {"es": "Socia", "en": " ", "pt": "Sócia", "ru": "Партнёр", "zh": "合伙人"}}]}]},
     {"nombre": "publicado sin biografía real", "espera": "error", "cambios": [{"abogados": [{"biografia": {"es": "[Formación]", "en": "One", "pt": "Um", "ru": "Раз", "zh": "一"}}]}]},
-    {"nombre": "idioma sin publicar puede quedar con muestra", "espera": "ok", "cambios": [{"abogados": [{"biografia": {"es": "Uno", "en": "One", "pt": "Um", "ru": "[Опыт]", "zh": "[经验]"}}]}]},
+    {"nombre": "publicado con biografía de muestra en ruso y chino", "espera": "error", "cambios": [{"abogados": [{"biografia": {"es": "Uno", "en": "One", "pt": "Um", "ru": "[Опыт]", "zh": "[经验]"}}]}]},
     {"nombre": "publicado con idiomas de muestra", "espera": "error", "cambios": [{"abogados": [{"idiomas": {"es": "[Idiomas]", "en": "x", "pt": "x", "ru": "x", "zh": "x"}}]}]},
     {"nombre": "publicado con matrícula de muestra", "espera": "error", "cambios": [{"abogados": [{"matricula": "[T° y F°]"}]}]},
     {"nombre": "publicado con linkedin ajeno", "espera": "error", "cambios": [{"abogados": [{"linkedin": "https://ejemplo.com/"}]}]},

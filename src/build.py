@@ -79,8 +79,7 @@ TODOS_LOS_IDIOMAS = [
     {"code": "zh", "slug": "zh", "html_lang": "zh-Hans", "hreflang": "zh-Hans", "og_locale": "zh_CN", "label": "中文", "name": "中文", "thousands": ",", "decimal": "."},
 ]
 # Idiomas que se generan, se ofrecen en el selector y van a hreflang y sitemap.
-# Ruso y chino quedan para la etapa 2: para publicarlos, sumarlos acá.
-IDIOMAS_PUBLICADOS = ("es", "en", "pt")
+IDIOMAS_PUBLICADOS = ("es", "en", "pt", "ru", "zh")
 LANGS = [l for l in TODOS_LOS_IDIOMAS if l["code"] in IDIOMAS_PUBLICADOS]
 DEFAULT_LANG = "es"
 PRIVACY_SLUGS = {"es": "privacidad", "en": "en/privacy", "pt": "pt/privacidade",

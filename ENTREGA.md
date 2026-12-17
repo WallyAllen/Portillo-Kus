@@ -5,7 +5,7 @@ Para: Dr. Denis Portillo · Fecha: 30/10/2026
 ## Qué se entrega
 
 - **Sitio:** https://portillokusestudio.com
-- **Idiomas publicados:** español, inglés y portugués. Ruso y chino quedan para la segunda etapa.
+- **Idiomas publicados:** español, inglés, portugués, ruso y chino simplificado.
 - **Secciones:** portada, cifras, ¿qué necesitás?, ciudadanía, opiniones, otras áreas, el estudio, Buenos Aires, cómo trabajamos y contacto (con mapa). Además, la página de privacidad en cada idioma.
 
 ## Dónde vive cada cosa

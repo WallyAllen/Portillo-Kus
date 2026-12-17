@@ -37,13 +37,13 @@ class BuildTests(unittest.TestCase):
 
     def test_home_pages_carry_valid_json_ld(self):
         self.assertEqual(self.run_build().returncode, 0)
-        for slug, lang in (('', 'es'), ('en', 'en'), ('pt', 'pt-BR')):
+        for slug, lang in (('', 'es'), ('en', 'en'), ('pt', 'pt-BR'), ('ru', 'ru'), ('zh', 'zh-Hans')):
             html = (self.root / 'dist' / slug / 'index.html').read_text(encoding='utf-8')
             blocks = re.findall(r'<script type="application/ld\+json">(.*?)</script>', html, re.S)
             self.assertEqual(len(blocks), 1, slug)
             graph = {node['@type']: node for node in json.loads(blocks[0])['@graph']}
             self.assertEqual(graph['WebSite']['url'], 'https://portillokusestudio.com/')
-            self.assertEqual(graph['WebSite']['inLanguage'], ['es', 'en', 'pt-BR'])
+            self.assertEqual(graph['WebSite']['inLanguage'], ['es', 'en', 'pt-BR', 'ru', 'zh-Hans'])
             self.assertEqual(graph['WebPage']['inLanguage'], lang)
             business = graph['LegalService']
             self.assertEqual(business['name'], 'Portillo Kus & Asociados')
@@ -204,8 +204,10 @@ class BuildTests(unittest.TestCase):
         dist = self.root / 'dist'
         site = 'https://portillokusestudio.com/'
         pages = {'': ('es', 'es_AR', ''), 'en': ('en', 'en_US', 'en/'), 'pt': ('pt-BR', 'pt_BR', 'pt/'),
+                 'ru': ('ru', 'ru_RU', 'ru/'), 'zh': ('zh-Hans', 'zh_CN', 'zh/'),
                  'privacidad': ('es', 'es_AR', 'privacidad/'), 'en/privacy': ('en', 'en_US', 'en/privacy/'),
-                 'pt/privacidade': ('pt-BR', 'pt_BR', 'pt/privacidade/')}
+                 'pt/privacidade': ('pt-BR', 'pt_BR', 'pt/privacidade/'),
+                 'ru/privacy': ('ru', 'ru_RU', 'ru/privacy/'), 'zh/privacy': ('zh-Hans', 'zh_CN', 'zh/privacy/')}
         titles = set()
         for slug, (html_lang, locale, path) in pages.items():
             html = (dist / slug / 'index.html').read_text(encoding='utf-8')
@@ -214,12 +216,13 @@ class BuildTests(unittest.TestCase):
             self.assertIn(f'<link rel="canonical" href="{site}{path}">', html)
             self.assertIn(f'<meta property="og:url" content="{site}{path}">', html)
             self.assertIn(f'<meta property="og:locale" content="{locale}">', html)
-            self.assertEqual(html.count('og:locale:alternate'), 2)
+            self.assertEqual(html.count('og:locale:alternate'), 4)
             self.assertIn(f'<meta property="og:image" content="{site}portillo-images/og-{html_lang[:2]}.jpg">', html)
-            privacy = slug not in ('', 'en', 'pt')
+            privacy = slug not in ('', 'en', 'pt', 'ru', 'zh')
             alternates = re.findall(r'<link rel="alternate" hreflang="([^"]+)" href="([^"]+)">', html)
-            expected = ({'es': 'privacidad/', 'en': 'en/privacy/', 'pt-BR': 'pt/privacidade/', 'x-default': 'privacidad/'}
-                        if privacy else {'es': '', 'en': 'en/', 'pt-BR': 'pt/', 'x-default': ''})
+            expected = ({'es': 'privacidad/', 'en': 'en/privacy/', 'pt-BR': 'pt/privacidade/',
+                         'ru': 'ru/privacy/', 'zh-Hans': 'zh/privacy/', 'x-default': 'privacidad/'}
+                        if privacy else {'es': '', 'en': 'en/', 'pt-BR': 'pt/', 'ru': 'ru/', 'zh-Hans': 'zh/', 'x-default': ''})
             self.assertEqual(dict(alternates), {k: site + v for k, v in expected.items()})
             titles.add(re.search(r'<title>(.*?)</title>', html).group(1))
         self.assertEqual(len(titles), len(pages))
@@ -253,7 +256,7 @@ class BuildTests(unittest.TestCase):
             self.assertIn(line, redirects)
         self.assertFalse((dist / 'portillo-images' / 'notas.md').exists())
         sitemap = (dist / 'sitemap.xml').read_text(encoding='utf-8')
-        self.assertEqual(sitemap.count('<lastmod>'), 6)
+        self.assertEqual(sitemap.count('<lastmod>'), 10)
         self.assertEqual((dist / 'robots.txt').read_text(encoding='utf-8'),
                          'User-agent: *\nAllow: /\nDisallow: /panel\nDisallow: /api/\n'
                          'Sitemap: https://portillokusestudio.com/sitemap.xml\n')
@@ -261,18 +264,18 @@ class BuildTests(unittest.TestCase):
         self.assertIn('"not_found_handling": "404-page"', config)
         self.assertIn('"directory": "./dist"', config)
 
-    def test_hidden_languages_are_not_published(self):
+    def test_russian_and_chinese_are_published(self):
+        # Publicados el 17/12/2026 a pedido del Dr. Portillo: el selector muestra los cinco.
         self.assertEqual(self.run_build().returncode, 0)
         dist = self.root / 'dist'
-        for slug in ('ru', 'zh'):
-            self.assertFalse((dist / slug).exists())
         sitemap = (dist / 'sitemap.xml').read_text(encoding='utf-8')
-        self.assertNotIn('/ru/', sitemap)
-        self.assertNotIn('/zh/', sitemap)
+        for slug in ('ru', 'zh'):
+            self.assertTrue((dist / slug / 'index.html').is_file())
+            self.assertIn(f'/{slug}/', sitemap)
         for slug in ('', 'en', 'pt', 'privacidad'):
             html = (dist / slug / 'index.html').read_text(encoding='utf-8')
-            for hidden in ('hreflang="ru"', 'hreflang="zh-Hans"', 'ru_RU', 'zh_CN', '/ru/', '/zh/'):
-                self.assertNotIn(hidden, html)
+            for shown in ('hreflang="ru"', 'hreflang="zh-Hans"', 'ru_RU', 'zh_CN'):
+                self.assertIn(shown, html)
         # Su contenido sigue en el repo, listo para la etapa 2.
         for code in ('ru', 'zh'):
             self.assertTrue((self.root / 'src' / f'content.{code}.json').exists())

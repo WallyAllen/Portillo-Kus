@@ -173,8 +173,9 @@ test('la lista para la pantalla trae viejo, nuevo y qué idiomas se publican', a
   assert.equal(en.viejo, subOriginal);
   assert.equal(en.actual, JSON.parse(iniciales[EN]).hero.sub);
   assert.equal(en.publicado, true);
-  assert.equal(item.idiomas.find((i) => i.codigo === 'ru').publicado, false);
-  assert.equal(item.idiomas.find((i) => i.codigo === 'ru').actual, '', 'hero.sub en ruso está marcado como pendiente');
+  const ru = item.idiomas.find((i) => i.codigo === 'ru');
+  assert.equal(ru.publicado, true);
+  assert.equal(ru.actual, JSON.parse(iniciales['src/content.ru.json']).hero.sub);
 });
 
 test('traducir y dar de baja van en un solo commit, de a un idioma', async () => {

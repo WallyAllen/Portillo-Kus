@@ -1,7 +1,7 @@
 {
   "pendiente": "[PENDIENTE]",
   "idiomasTodos": ["es", "en", "pt", "ru", "zh"],
-  "idiomasPublicados": ["es", "en", "pt"],
+  "idiomasPublicados": ["es", "en", "pt", "ru", "zh"],
   "idiomaBase": "es",
   "archivoPendientes": "src/traducciones-pendientes.json",
   "textosAbogado": ["cargo", "idiomas", "biografia"],

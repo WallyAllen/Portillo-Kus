@@ -6,15 +6,14 @@ más x-default a la versión en español, Open Graph (con `og:locale` y un
 `og:locale:alternate` por cada otro idioma publicado), Twitter y JSON-LD.
 
 Todas las URL absolutas salen de `SITE_URL` en `src/seo.py`
-(`https://portillokusestudio.com`, sin barra final). Ruso y chino quedan para la
-etapa 2: sus JSON e imágenes siguen en el repo, pero no están en
-`IDIOMAS_PUBLICADOS` (`src/build.py`), así que no se generan ni aparecen en el
-selector, hreflang, `og:locale:alternate` ni el sitemap. Publicarlos es sumarlos
-a esa lista.
+(`https://portillokusestudio.com`, sin barra final). Se publican los idiomas de
+`IDIOMAS_PUBLICADOS` (`src/build.py`): español, inglés, portugués, ruso y chino
+simplificado (estos dos desde el 17/12/2026). Sólo esos se generan y aparecen en
+el selector, hreflang, `og:locale:alternate` y el sitemap.
 
-Las tres imágenes `og-es/en/pt.jpg` son 1200 × 630 px y pesan menos de 120 KB.
-Desde el 30/10/2026 dicen "más de 400 reseñas" (antes 417), igual que la página.
-`og-ru/zh.jpg` siguen con el 417: corregirlas antes de publicar esos idiomas.
+Las cinco imágenes `og-<idioma>.jpg` son 1200 × 630 px y pesan menos de 120 KB.
+Dicen "más de 400 reseñas", igual que la página (es/en/pt desde el 30/10/2026,
+ru/zh rehechas con el mismo estilo el 17/12/2026).
 
 Los títulos y las descripciones usan servicios ya indicados en el boceto,
 sin citar puntajes, cantidades de reseñas ni cifras pendientes. El generador

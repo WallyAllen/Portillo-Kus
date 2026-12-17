@@ -7,8 +7,8 @@ pendientes de confirmar.
 ## Estado (10/10/2026)
 
 - **Comercial:** seña de $300.000 recibida, según el plan del 08/10/2026.
-- **Producto:** boceto v2.2 en tres idiomas publicados (ES / EN / PT; RU y 中文
-  preparados para la etapa 2), con
+- **Producto:** boceto v2.2 en cinco idiomas publicados (ES / EN / PT / RU / 中文;
+  ruso y chino sumados al selector el 17/12/2026 a pedido del Dr. Portillo), con
   privacidad, mapa a pedido, SEO y medición opcional; revisión de traducciones
   EN/PT con glosario, fotos AVIF/WebP y tipografías locales. Salida en `dist/`.
 - **Publicado en:** sin publicación de esta versión verificada. P07 está preparado;
@@ -106,10 +106,10 @@ python -m pip install -r requirements.txt
 python src/build.py
 ```
 
-Genera las portadas `/`, `/en/` y `/pt/`, y privacidad en `/privacidad/`,
-`/en/privacy/` y `/pt/privacidade/`, además de 404, sitemap, robots, íconos, redirecciones y encabezados
-del Worker. Ruso y chino (`/ru/`, `/zh/`) quedan para la etapa 2: sus textos e imágenes
-siguen en el repo y se publican sumándolos a `IDIOMAS_PUBLICADOS` en `src/build.py`. Copia los
+Genera las portadas `/`, `/en/`, `/pt/`, `/ru/` y `/zh/`, y privacidad en `/privacidad/`,
+`/en/privacy/`, `/pt/privacidade/`, `/ru/privacy/` y `/zh/privacy/`, además de 404, sitemap, robots, íconos, redirecciones y encabezados
+del Worker. Los idiomas publicados son los de `IDIOMAS_PUBLICADOS` en `src/build.py`
+(y su copia en `worker/reglas.json`, que un test mantiene igual). Copia los
 recursos dentro de `dist/`. La salida se regenera por completo y está ignorada
 por Git. **El texto se edita en los JSON, nunca en los HTML generados**: el
 próximo build los pisa.
