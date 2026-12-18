@@ -397,6 +397,38 @@ solo commit. Lo que se escribe en la pantalla da de baja el idioma aunque sea el
 ya estaba, para cuando el cambio en español no pide otra traducción: por eso los campos
 arrancan vacíos y hay un botón "Usar la actual".
 
+**Aviso de español pegado.** Si un campo queda igual al español nuevo, la pantalla avisa y
+pide un segundo clic («Guardar igual»): el 17/12/2026 se pegó el español en los cuatro
+idiomas de siete textos y el panel lo dio por traducido. Es sólo del cliente; un nombre
+propio que no se traduce se guarda igual.
+
+### Traducción automática
+
+`POST /api/traducir { clave }` (sólo admin) devuelve `{ clave, textos: { idioma: texto } }`
+para los idiomas pendientes de esa clave. No escribe nada: la pantalla llena los campos y
+el admin revisa y guarda por `POST /api/traducciones`, como siempre. El español y las
+traducciones previas se leen de la rama, no del pedido. Lo hace `worker/traductor.js`:
+
+- API de Claude con `fetch` (el Worker no tiene dependencias), modelo `claude-opus-5-5`,
+  esfuerzo `low`, salida con esquema JSON y `fallbacks: "default"` ante un rechazo.
+- El sistema lleva las reglas de estilo y un resumen de `docs/glosario.md`: **si cambia el
+  glosario, cambiar también `GLOSARIO` en `worker/traductor.js`**.
+- Cuando hay traducción anterior, se manda con el español anterior para que conserve la
+  redacción donde el español no cambió.
+- Errores (sin respuesta en 60 s, rechazo, respuesta incompleta) devuelven 502 con un
+  mensaje para la pantalla; en el log queda sólo el estado, nunca el texto.
+
+Necesita el secreto `ANTHROPIC_API_KEY` en el Worker. Sin él, `GET /api/traducciones`
+devuelve `autoTraduccion: false` y el botón no aparece. La clave es de la cuenta de
+Felipe en Claude Console (el costo lo absorbe Felipe: centavos por mes):
+
+```bash
+npx wrangler@4 secret put ANTHROPIC_API_KEY
+```
+
+Para el Worker de prueba, con `--env pruebas`. Pruebas: `worker/test/traductor.test.mjs`
+(con la API simulada).
+
 **Abogados.** Cada uno tiene un `id` en `equipo.json`, porque la posición cambia al sacar a
 alguien. El panel exige que exista, sea único y cumpla `^[a-z0-9-]{1,40}$`: **una pantalla
 que cree abogados tiene que generarlo**, y no cambiarlo después.

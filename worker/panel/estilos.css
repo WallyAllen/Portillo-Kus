@@ -326,6 +326,8 @@ dialog[open] { animation: aparece .22s ease-out; }
 .trad-campo .trad-texto { margin: 0 0 .5rem; }
 .trad-oculto { font-weight: 400; color: var(--ink-muted); }
 .trad .trad-usar { margin: 0 0 .5rem; }
+.trad .trad-auto { margin: 1rem 0 .25rem; }
+.trad .trad-auto + [role="status"] { margin: .5rem 0 0; }
 .trad .boton { margin-top: 1rem; align-self: flex-start; }
 
 /* ---- Abogados y usuarios */

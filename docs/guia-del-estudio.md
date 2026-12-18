@@ -55,6 +55,11 @@ Todo se escribe en español. En las versiones en inglés, portugués, ruso y chi
 cambies se muestra en español hasta que alguien de administración cargue la
 traducción en **Traducciones**.
 
+En **Traducciones**, el botón **Traducir automáticamente** completa los cuatro idiomas
+respetando los términos jurídicos del estudio. Leé cada uno, corregí lo que haga falta
+y tocá **Guardar**. En cada idioma va el texto traducido: si queda el mismo texto que
+en español, el panel avisa antes de guardar.
+
 ## Revisar y publicar
 
 Cuando cambiás algo, aparece un punto al lado del nombre del campo y abajo una barra

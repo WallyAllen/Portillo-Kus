@@ -8,6 +8,7 @@ import {
 import { definicion } from './campos.js';
 import { error, json } from './http.js';
 import reglas from './reglas.json' with { type: 'json' };
+import { traducirPendiente } from './traductor.js';
 import { cambiarActivo, crearUsuario, elegirContrasena, ErrorUsuario, listarUsuarios, resetearContrasena } from './usuarios.js';
 
 const SHA = /^[0-9a-f]{40}$/;
@@ -76,7 +77,13 @@ async function archivo({ url, env, sesion }) {
 // Lo que necesita una pantalla para armar sus campos.
 const campos = () => json({ ...definicion, idiomas: reglas.idiomasTodos, pendiente: reglas.pendiente });
 
-const traducciones = async ({ env }) => json(await listarTraducciones(env));
+// autoTraduccion: el botón de traducción automática sólo aparece con la clave configurada.
+const traducciones = async ({ env }) => json({ ...(await listarTraducciones(env)), autoTraduccion: Boolean(env.ANTHROPIC_API_KEY) });
+
+async function traducir({ request, env }) {
+  const datos = await leerJson(request, CUERPO_CHICO);
+  return json(await traducirPendiente(env, datos?.clave));
+}
 
 async function guardarTraduccion({ request, env, sesion }) {
   const datos = await leerJson(request, CUERPO_MAXIMO);
@@ -127,6 +134,7 @@ const RUTAS = {
   'GET /api/campos': { fn: campos },
   'GET /api/traducciones': { fn: traducciones, soloAdmin: true },
   'POST /api/traducciones': { fn: guardarTraduccion, soloAdmin: true },
+  'POST /api/traducir': { fn: traducir, soloAdmin: true },
   'GET /api/usuarios': { fn: usuarios, soloAdmin: true },
   'POST /api/usuarios': { fn: conDatos(crearUsuario), soloAdmin: true },
   'POST /api/usuarios/activo': { fn: conDatos(cambiarActivo), soloAdmin: true },

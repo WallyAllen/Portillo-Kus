@@ -35,7 +35,7 @@ function campoDeIdioma(clave, idioma, conViejo) {
   return campo;
 }
 
-function tarjeta(item, alGuardar) {
+function tarjeta(item, alGuardar, alTraducir) {
   const formulario = crear('form', 'tarjeta trad');
   formulario.append(crear('h2', '', item.titulo));
   formulario.append(crear('p', 'trad-fecha', `Cambió el ${new Date(item.fecha).toLocaleString('es-AR')}`));
@@ -50,6 +50,35 @@ function tarjeta(item, alGuardar) {
   if (sinTexto) {
     formulario.append(crear('p', 'aviso-error', 'El español todavía no tiene un texto para traducir.'));
     return formulario;
+  }
+  // Propone las traducciones en los campos; se revisan y se guardan como siempre.
+  if (alTraducir) {
+    const auto = crear('button', 'boton boton-suave trad-auto', 'Traducir automáticamente');
+    auto.type = 'button';
+    const estado = crear('p', 'aviso-discreto');
+    estado.setAttribute('role', 'status');
+    estado.hidden = true;
+    auto.addEventListener('click', async () => {
+      auto.disabled = true;
+      auto.textContent = 'Traduciendo…';
+      estado.hidden = true;
+      try {
+        const textos = await alTraducir(item.clave);
+        for (const entrada of formulario.querySelectorAll('textarea')) {
+          if (textos[entrada.dataset.codigo]) entrada.value = textos[entrada.dataset.codigo];
+        }
+        formulario.dispatchEvent(new Event('input'));
+        estado.textContent = 'Listo. Revisá cada idioma antes de guardar.';
+        estado.className = 'aviso-discreto';
+      } catch (e) {
+        estado.textContent = e.message;
+        estado.className = 'aviso-error';
+      }
+      estado.hidden = false;
+      auto.disabled = false;
+      auto.textContent = 'Traducir automáticamente';
+    });
+    formulario.append(auto, estado);
   }
   for (const idioma of item.idiomas) formulario.append(campoDeIdioma(item.clave, idioma, anteriores.size > 1));
 
@@ -105,7 +134,7 @@ export default {
   soloAdmin: true,
   async render(contenedor, { api, seguirPublicacion }) {
     const dibujar = async () => {
-      const { commit, pendientes } = await api('/api/traducciones');
+      const { commit, pendientes, autoTraduccion } = await api('/api/traducciones');
       const ayuda = pendientes.length ? [] : [crear('p', 'aviso-discreto', 'No hay traducciones pendientes.')];
       const guardar = async (clave, textos) => {
         try {
@@ -121,7 +150,10 @@ export default {
       };
       // Volver a dibujar no borra lo que se estaba escribiendo en las otras tarjetas.
       const escrito = new Map([...contenedor.querySelectorAll('textarea')].map((t) => [t.id, t.value]));
-      const tarjetas = pendientes.map((item) => tarjeta(item, guardar));
+      const traducir = autoTraduccion
+        ? async (clave) => (await api('/api/traducir', { metodo: 'POST', cuerpo: { clave } })).textos
+        : null;
+      const tarjetas = pendientes.map((item) => tarjeta(item, guardar, traducir));
       listo(contenedor);
       contenedor.replaceChildren(...ayuda, ...tarjetas);
       for (const entrada of contenedor.querySelectorAll('textarea')) entrada.value = escrito.get(entrada.id) ?? '';
