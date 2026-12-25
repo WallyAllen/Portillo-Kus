@@ -10,7 +10,7 @@
   "largoMaximoTitulo": 60,
   "largoMaximoDescripcion": 155,
   "clavesGeneradas": [
-    "analytics_lang", "analytics_listener", "analytics_script", "email", "equipo_html", "estudio.matricula",
+    "analytics_lang", "analytics_listener", "email", "equipo_html", "estudio.matricula",
     "font_preloads", "google_maps_link_attrs", "home_link", "hreflang_tags", "html_lang", "img_prefix", "lang_label",
     "lang_links", "lang_links_named", "maps_directions_url", "num.clients", "num.clients_raw", "num.rating",
     "num.rating_raw", "privacy_link", "redes.instagram", "redes.instagram_2", "redes.tiktok", "redes.youtube",
@@ -22,6 +22,19 @@
     "areas.a1_title", "areas.a2_title", "areas.a3_title", "areas.a4_title", "areas.a5_title",
     "areas.a6_title", "areas.a7_title", "areas.a8_title", "areas.a9_title",
     "equipo.ver_perfil", "equipo.tag_idiomas", "equipo.cerrar"
+  ],
+  "botonesMedicion": [
+    "cabecera", "menu-movil", "portada", "necesidad-ciudadania", "necesidad-residencia",
+    "necesidad-expulsion", "ciudadania", "area-laboral", "area-familia", "area-penal",
+    "area-sucesiones", "area-danos", "area-consumidor", "area-empresas", "area-ciudadania-europea",
+    "area-escribania", "proceso", "exterior", "contacto", "contacto-oficina-1",
+    "contacto-oficina-2", "contacto-mapa", "contacto-como-llegar", "barra-movil", "privacidad",
+    "pagina-404"
+  ],
+  "temasMedicion": [
+    "ciudadania", "residencia", "expulsion", "escribania", "laboral",
+    "familia", "penal", "sucesiones", "danos", "consumidor",
+    "empresas", "ciudadania-europea"
   ],
   "huellaPython": "fbb6aaae5d99da37dd32ebdc852593fc5a8abf814b34a217c91df5fe35055d80"
 }

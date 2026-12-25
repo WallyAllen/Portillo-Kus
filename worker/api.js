@@ -6,6 +6,7 @@ import {
   restaurarVersion, versionAnterior,
 } from './guardado.js';
 import { definicion } from './campos.js';
+import { registrarConsulta } from './consultas.js';
 import { error, json } from './http.js';
 import reglas from './reglas.json' with { type: 'json' };
 import { traducirPendiente } from './traductor.js';
@@ -121,7 +122,15 @@ async function cambiarClave({ request, env, sesion }) {
   return json({ ok: true }, 200, { 'Set-Cookie': cookieVencida() });
 }
 
+// Lo manda el sitio con sendBeacon al abrir WhatsApp (src/analytics.py).
+async function consulta({ request, env }) {
+  const ip = request.headers.get('CF-Connecting-IP') || 'desconocida';
+  const valida = await registrarConsulta(env.DB, ip, await leerJson(request, 1024));
+  return valida ? json({ ok: true }) : error('Pedido inválido.', 400);
+}
+
 const RUTAS = {
+  'POST /api/consulta': { fn: consulta, publica: true },
   'POST /api/login': { fn: login, publica: true },
   'POST /api/logout': { fn: logout, clavePendiente: true },
   'GET /api/sesion': { fn: sesionActual, clavePendiente: true },

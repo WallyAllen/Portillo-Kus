@@ -1,7 +1,5 @@
-"""Medición opcional y validación de botones; sin datos personales."""
+"""Contador de clics en WhatsApp y validación de botones; sin datos personales."""
 from html.parser import HTMLParser
-import json
-import re
 from urllib.parse import urlsplit
 
 EVENTS = ("whatsapp_click", "telefono_click", "mail_click", "mapa_click", "como_llegar_click")
@@ -19,54 +17,32 @@ TOPICS = (
 )
 
 
-def analytics_fields(lang, website_id=None):
-    """No ID / blanco: no se agrega script ni conexiones externas de Umami."""
-    website_id = (website_id or "").strip()
-    if website_id and not re.fullmatch(
-        r"[0-9a-fA-F]{8}-(?:[0-9a-fA-F]{4}-){3}[0-9a-fA-F]{12}", website_id
-    ):
-        raise ValueError("UMAMI_ID debe ser el UUID real del sitio de Umami Cloud, o quedar vacío.")
-    script = ""
-    if website_id:
-        script = (
-            '<script defer src="https://cloud.umami.is/script.js" '
-            f'data-website-id="{website_id}" data-exclude-search="true" '
-            'data-exclude-hash="true" data-do-not-track="true"></script>'
-        )
-    config = json.dumps({"events": EVENTS, "buttons": BUTTONS, "topics": TOPICS},
-                        separators=(",", ":"))
-    listener = ""
-    if website_id:
-        listener = '''<script>
+# Cuenta los clics en WhatsApp en la base propia (worker/consultas.js). Sólo viajan los atributos
+# estáticos del botón: nunca href, mensaje, teléfono ni texto libre.
+LISTENER = """<script>
 (function(){
   "use strict";
-  var allowed = __CONFIG__;
-  // Un único listener: no usar data-umami-event en paralelo.
-  document.addEventListener('click', function(event){
+  function contar(event){
+    if (event.type === 'auxclick' && event.button !== 1) return;
     var target = event.target;
-    var button = target && target.closest ? target.closest('[data-event]') : null;
-    if (!button || !window.umami || typeof window.umami.track !== 'function') return;
-    var name = button.getAttribute('data-event');
-    var id = button.getAttribute('data-button');
-    var lang = button.getAttribute('data-lang');
-    var pageLang = document.documentElement.lang.split('-')[0];
-    if (allowed.events.indexOf(name) < 0 || allowed.buttons.indexOf(id) < 0 || lang !== pageLang) return;
-    var props = { idioma: lang, boton: id };
-    var topic = button.getAttribute('data-topic');
-    if (allowed.topics.indexOf(topic) >= 0) props.tema = topic;
-    // Nunca enviar href, mensaje de WhatsApp, texto, teléfono, mail o datos libres.
+    var button = target && target.closest ? target.closest('[data-event="whatsapp_click"]') : null;
+    if (!button) return;
     try {
-      var request = window.umami.track(name, props);
-      if (request && typeof request.catch === 'function') request.catch(function(){});
+      navigator.sendBeacon('/api/consulta', new Blob([JSON.stringify({
+        boton: button.getAttribute('data-button'),
+        tema: button.getAttribute('data-topic'),
+        idioma: button.getAttribute('data-lang')
+      })], { type: 'application/json' }));
     } catch (error) { /* La medición no debe bloquear el contacto. */ }
-  });
+  }
+  document.addEventListener('click', contar);
+  document.addEventListener('auxclick', contar);
 })();
-</script>'''.replace('__CONFIG__', config)
-    return {
-        "analytics_script": script,
-        "analytics_listener": listener,
-        "analytics_lang": lang,
-    }
+</script>"""
+
+
+def analytics_fields(lang):
+    return {"analytics_listener": LISTENER, "analytics_lang": lang}
 
 
 class AnalyticsValidator(HTMLParser):

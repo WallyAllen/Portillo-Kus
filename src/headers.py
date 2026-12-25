@@ -1,8 +1,8 @@
 """_headers del Worker: reglas base (src/_headers) + caché del HTML + CSP.
 
 La CSP se arma acá porque depende del HTML generado: los scripts en línea se
-autorizan por hash (sin 'unsafe-inline' en script-src) y Umami sólo entra si el
-build lo incluyó (UMAMI_ID).
+autorizan por hash (sin 'unsafe-inline' en script-src). El único script externo es el
+de Cloudflare Web Analytics, que Cloudflare agrega solo al servir la página.
 """
 import base64
 import hashlib
@@ -11,9 +11,8 @@ import re
 # Content-Security-Policy-Report-Only no bloquea nada; Content-Security-Policy sí.
 CSP_HEADER = 'Content-Security-Policy'
 
-# Dominios de Umami Cloud (script + envío de eventos). Sólo con UMAMI_ID.
-UMAMI_SCRIPT = 'https://cloud.umami.is'
-UMAMI_CONNECT = ('https://cloud.umami.is', 'https://api-gateway.umami.dev')
+# Script de Cloudflare Web Analytics. Las visitas se mandan a /cdn-cgi/rum, en el mismo dominio ('self').
+CLOUDFLARE_ANALYTICS = 'https://static.cloudflareinsights.com'
 
 # Ruta que no es HTML ni lleva hash: se revalida siempre.
 REVALIDATED = ('/sitemap.xml', '/robots.txt', '/site.webmanifest', '/version.json')
@@ -32,15 +31,14 @@ def inline_script_hashes(pages):
 
 
 def build_csp(pages):
-    umami = any(UMAMI_SCRIPT + '/script.js' in html for html in pages)
     directives = {
         'default-src': ["'self'"],
-        'script-src': ["'self'", *inline_script_hashes(pages), *([UMAMI_SCRIPT] if umami else [])],
+        'script-src': ["'self'", *inline_script_hashes(pages), CLOUDFLARE_ANALYTICS],
         # style="--i:0" en atributos y el CSS en línea: sin 'unsafe-inline' no hay alternativa razonable.
         'style-src': ["'self'", "'unsafe-inline'"],
         'img-src': ["'self'", 'data:'],
         'font-src': ["'self'"],
-        'connect-src': ["'self'", *(UMAMI_CONNECT if umami else ())],
+        'connect-src': ["'self'"],
         'frame-src': ['https://www.google.com'],  # mapa, recién al tocar "Ver mapa"
         'object-src': ["'none'"],
         'base-uri': ["'self'"],

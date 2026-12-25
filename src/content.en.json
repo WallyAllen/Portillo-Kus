@@ -238,15 +238,15 @@
     "authority_text": "Argentina's Agency for Access to Public Information (AAIP) receives complaints about breaches of Law 25,326. Guidance and complaint channels are available on",
     "rights_title": "Your rights",
     "description": "How contact details, visit measurement and external services are used on the Portillo Kus & Asociados website.",
-    "measurement_text": "If Umami is enabled, it measures visits and clicks on website buttons without analytics cookies. This helps the firm understand which pages and contact options are used. Website events do not include enquiry messages or documents. This does not mean that connectivity or hosting providers cannot process technical information, such as IP addresses, to deliver their services.",
+    "measurement_text": "We use Cloudflare Web Analytics to learn how many visits the website receives, from which countries and devices, and which websites they come from, without analytics cookies. In addition, when you tap a WhatsApp button, the website records the date, the button, the topic and the page language. That record does not include your name, phone number, IP address or the text of your enquiry. To avoid overcounting, a temporary code calculated from the IP address is used; it changes every day and cannot be used to recognise you. This does not mean that connectivity or hosting providers cannot process technical information, such as IP addresses, to deliver their services.",
     "contact_title": "When you contact us",
-    "updated": "Last updated: 9 October 2026",
+    "updated": "Last updated: 25 December 2026",
     "resources_title": "Resources and hosting",
     "title": "Privacy",
     "responsible_title": "Who is responsible",
     "authority_link": "the AAIP data rights page",
     "rights_text": "Argentine Law 25,326 provides rights of access, correction, updating and, where applicable, deletion of your personal data. Access is free every six months, unless a legitimate interest supports an earlier request. The law allows ten calendar days to answer an access request and five working days for correction, updating or deletion.",
-    "resources_text": "Delivering this page requires exchanging technical information with the hosting provider. Photos and fonts are served from this site; fonts are not downloaded from Google Fonts. Optional connections to Umami Cloud or Google Maps are described above. The scope and retention of technical information depend on the services used. You can contact the firm about the current configuration.",
+    "resources_text": "Delivering this page requires exchanging technical information with the hosting provider. Photos and fonts are served from this site; fonts are not downloaded from Google Fonts. Connections to Cloudflare Web Analytics and Google Maps are described above. The scope and retention of technical information depend on the services used. You can contact the firm about the current configuration.",
     "responsible_text": "Portillo Kus & Asociados is responsible for this website. Its address is"
   },
   "seo": {

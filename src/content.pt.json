@@ -238,15 +238,15 @@
     "authority_text": "A Agência de Acesso à Informação Pública da Argentina (AAIP) recebe denúncias de descumprimento da Lei 25.326. Orientações e canais de denúncia estão disponíveis nesta página:",
     "rights_title": "Seus direitos",
     "description": "Como os dados de contato, a medição de visitas e os serviços externos são utilizados no site de Portillo Kus & Asociados.",
-    "measurement_text": "Se o Umami estiver habilitado, ele mede visitas e cliques nos botões do site, sem cookies de análise. A medição ajuda a conhecer as páginas e opções de contato utilizadas. Os eventos do site não incluem o conteúdo das consultas nem documentos. Isso não significa que os provedores de conexão ou hospedagem não possam tratar informações técnicas, como o endereço IP, para prestar seus serviços.",
+    "measurement_text": "Usamos o Cloudflare Web Analytics para saber quantas visitas o site recebe, de quais países e dispositivos e de quais sites elas chegam, sem cookies de análise. Além disso, quando você toca em um botão do WhatsApp, o site registra a data, o botão, o tema e o idioma da página. Esse registro não inclui seu nome, telefone, endereço IP nem o texto da consulta. Para não contar a mais, é usado um código temporário calculado a partir do endereço IP, que muda a cada dia e não permite reconhecer você. Isso não significa que os provedores de conexão ou hospedagem não possam tratar informações técnicas, como o endereço IP, para prestar seus serviços.",
     "contact_title": "Quando você entra em contato",
-    "updated": "Última atualização: 09/10/2026",
+    "updated": "Última atualização: 25/12/2026",
     "resources_title": "Recursos e hospedagem",
     "title": "Privacidade",
     "responsible_title": "Quem é responsável",
     "authority_link": "a página de direitos da AAIP",
     "rights_text": "A Lei argentina 25.326 prevê os direitos de acesso, retificação, atualização e, quando aplicável, exclusão dos seus dados pessoais. O acesso é gratuito a cada seis meses, salvo interesse legítimo que justifique um pedido anterior. A lei estabelece dez dias corridos para responder ao acesso e cinco dias úteis para retificar, atualizar ou excluir.",
-    "resources_text": "A entrega da página exige a troca de informações técnicas com o provedor de hospedagem. As fotos e fontes são servidas por este site, sem baixar fontes do Google Fonts. As conexões opcionais com o Umami Cloud ou o Google Maps são descritas acima. O alcance e a conservação das informações técnicas dependem dos serviços utilizados. Você pode consultar o escritório sobre a configuração atual.",
+    "resources_text": "A entrega da página exige a troca de informações técnicas com o provedor de hospedagem. As fotos e fontes são servidas por este site, sem baixar fontes do Google Fonts. As conexões com o Cloudflare Web Analytics e o Google Maps são descritas acima. O alcance e a conservação das informações técnicas dependem dos serviços utilizados. Você pode consultar o escritório sobre a configuração atual.",
     "responsible_text": "O responsável por este site é Portillo Kus & Asociados, com endereço em"
   },
   "seo": {

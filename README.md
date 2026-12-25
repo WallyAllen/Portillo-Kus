@@ -91,7 +91,7 @@ src/
   build.py           genera portada y privacidad de cada idioma publicado
   privacy-template.html  privacidad; reutiliza los estilos y componentes del molde
   seo.py             metadatos, JSON-LD, sitemap.xml y robots.txt
-  analytics.py       medición opcional y validación de contactos
+  analytics.py       contador de WhatsApp y validación de contactos
   headers.py         genera _headers para el Worker de Cloudflare
   edge.py            íconos, site.webmanifest y _redirects del sitio viejo
   404-template.html  página 404 (noindex)
@@ -179,17 +179,17 @@ La descarga manual de fuentes y los runners de QA están en `scripts/`; estos
 runners no son dependencias de producción. Ver mediciones, capturas y límites
 de la revisión en [velocidad y accesibilidad](docs/velocidad.md).
 
-## Medición opcional (P04)
+## Medición
 
-`UMAMI_ID` vacío o ausente mantiene Umami desactivado: sin script, listener ni
-requests al servicio. Un UUID real habilita Umami Cloud al regenerar; un formato
-inválido bloquea el build. No hay un ID de cuenta configurado en el repositorio.
-Todos los botones de WhatsApp, teléfono y mail se validan en cada idioma;
-un contacto nuevo sin atributos completos bloquea el build antes de escribir.
+- **Visitas:** Cloudflare Web Analytics, en la cuenta del estudio. Cloudflare agrega el script solo; la CSP
+  (`src/headers.py`) lo permite.
+- **Clics en WhatsApp:** botón, tema e idioma, en la D1 del panel (`src/analytics.py`, `worker/consultas.js`). Sin IP,
+  mensaje ni datos de la persona. Tope: 30 por visitante y por día.
+  `node scripts/consultas.mjs` muestra los últimos 30 días; `node scripts/consultas.mjs 90`, los últimos 90.
 
-Los clicks usan un solo listener delegado y categorías estáticas, sin mensajes
-de WhatsApp ni datos personales. Ver [reporte de 30 días](docs/reporte-30-dias.md)
-para activación, verificación, límites y plantilla con números ficticios.
+Todos los botones de WhatsApp, teléfono y mail se validan en cada idioma: un contacto nuevo sin atributos completos
+bloquea el build antes de escribir. Un botón o tema nuevo se suma en `src/analytics.py` y en `worker/reglas.json`.
+Qué mirar y cómo informarlo: [reporte de 30 días](docs/reporte-30-dias.md).
 
 ## Preverificación local (P10 parcial)
 

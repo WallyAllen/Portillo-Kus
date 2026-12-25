@@ -50,11 +50,9 @@ Si el `rN_text` se carga y el `rN_name` no, el nombre sale marcado y
 ## Cookies (revisado 30/10/2026)
 
 No hace falta aviso de cookies. El sitio no escribe cookies ni `localStorage`,
-no tiene formularios ni scripts de terceros al cargar: fuentes e imágenes son
-locales. Umami sólo se agrega si el build corre con `UMAMI_ID` (hoy no está en
-el repo; en Cloudflare, revisar que la variable siga vacía o sea el UUID real) y
-Umami Cloud no usa cookies. Lo único de terceros es el mapa de Google, que se
-carga recién al tocar "Ver mapa": desde ahí Google puede poner sus cookies, y
+no tiene formularios; fuentes e imágenes son locales. El único script de terceros
+al cargar es Cloudflare Web Analytics, que no usa cookies (25/12/2026). Lo demás
+de terceros es el mapa de Google, que se carga recién al tocar "Ver mapa": desde ahí Google puede poner sus cookies, y
 la página de privacidad ya lo explica. Si se suma un embed, un píxel o un
 formulario, revisar esto de nuevo.
 

@@ -21,7 +21,7 @@ navegador ── /panel/* ──▶ worker/panel/rutas.js   página, estilos, ar
 GitHub (rama del entorno) ──▶ Workers Builds: build.py --produccion + wrangler deploy ──▶ sitio nuevo
 ```
 
-- **D1** guarda sólo usuarios, sesiones e intentos de login (`worker/migrations/`).
+- **D1** guarda usuarios, sesiones, intentos de login y los clics en WhatsApp (`worker/migrations/`).
 - **El contenido** vive en el repo: `src/content.*.json`, `src/equipo.json` y
   `portillo-images/`. El panel lo lee y lo escribe con la Git Data API, en un solo
   commit por guardado (ver "Cómo se guarda").

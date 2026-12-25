@@ -35,8 +35,7 @@ cualquier otro archivo de esa carpeta).
 - `--produccion` falla si un valor `[PENDIENTE]` llega a una página: es a propósito.
   Los datos que esperan al estudio van en bloques condicionales y no se generan.
 - Variables: `SITE_URL` no hace falta (el valor final está en `src/seo.py`);
-  `NOINDEX=1` solo para una prueba en el dominio final; `UMAMI_ID` vacío hasta
-  que exista el sitio en Umami Cloud.
+  `NOINDEX=1` solo para una prueba en el dominio final.
 
 ## Archivos que genera el build para el Worker
 
@@ -44,8 +43,8 @@ cualquier otro archivo de esa carpeta).
   `/portillo-images/*`) más `Cache-Control: max-age=0, must-revalidate` para el
   HTML, sitemap, robots y manifest, y la `Content-Security-Policy` que arma
   `src/headers.py`: el script en línea se autoriza por hash (sin `'unsafe-inline'`
-  en `script-src`) y Umami (`cloud.umami.is`, `api-gateway.umami.dev`) sólo
-  entra si se construyó con `UMAMI_ID`. Las imágenes llevan `?v=<hash>` en toda
+  en `script-src`) y el único externo permitido es el de Cloudflare Web Analytics
+  (`static.cloudflareinsights.com`). Las imágenes llevan `?v=<hash>` en toda
   referencia (HTML, srcset, og:image, JSON-LD), por eso pueden ser immutable.
   Sin HSTS: se activa desde Cloudflare. Hay una sola regla `/*` (en Workers no
   se combinan dos).

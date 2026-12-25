@@ -227,7 +227,7 @@ def build(lang, template, base_url, flat, page="home", image_assets=None, pendie
     flat["num.reviews"] = dato("reviews", str(REVIEWS))
     flat["google_maps_link_attrs"] = google_maps_link_attrs(flat.get("google_maps_url", ""))
     flat["html_lang"] = lang["html_lang"]
-    flat.update(analytics_fields(lang["code"], os.environ.get("UMAMI_ID")))
+    flat.update(analytics_fields(lang["code"]))
     flat["img_prefix"] = rel_prefix_for(lang, page)
     flat["equipo_html"] = equipo_mod.render(abogados, lang["code"], flat, flat["img_prefix"])
     flat["home_link"] = rel_prefix_for(lang, page) + (lang["slug"] + "/" if lang["slug"] else "") or "./"

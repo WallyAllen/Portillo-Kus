@@ -70,6 +70,8 @@ class ReglasTests(unittest.TestCase):
         self.assertEqual(REGLAS['textosAbogado'], list(equipo.TEXTOS))
         self.assertEqual(REGLAS['obligatoriosAbogado'], list(equipo.OBLIGATORIOS))
         self.assertEqual(REGLAS['reviews'], build.REVIEWS)
+        self.assertEqual(REGLAS['botonesMedicion'], list(analytics.BUTTONS))
+        self.assertEqual(REGLAS['temasMedicion'], list(analytics.TOPICS))
         self.assertTrue((ROOT / REGLAS['archivoPendientes']).is_file())
 
     def test_claves_generadas_son_las_de_las_plantillas(self):

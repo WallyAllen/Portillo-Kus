@@ -68,7 +68,7 @@ class ImagesTests(unittest.TestCase):
         for name in names:
             size = (150, 80) if name.startswith('logo.') else (640, 480)
             Image.new('RGB', size, '#36597c').save(self.source / name)
-        env = {key: value for key, value in os.environ.items() if key not in ('UMAMI_ID','SITE_URL')}
+        env = {key: value for key, value in os.environ.items() if key != 'SITE_URL'}
         env['PYTHONUTF8'] = '1'
         result = subprocess.run([sys.executable, str(self.root / 'src/build.py')],
                                 capture_output=True, text=True, encoding='utf-8', env=env)

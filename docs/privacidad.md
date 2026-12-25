@@ -1,5 +1,8 @@
 # P01 — Privacidad
 
+> **25/12/2026:** Umami se descartó sin haberse activado. La política describe Cloudflare Web Analytics y el
+> contador propio de clics en WhatsApp (README, "Medición"). Las menciones a Umami de abajo son históricas.
+
 Revisado el 09/10/2026. Copy original en `src/content.es.json`, `src/content.en.json`
 y `src/content.pt.json`; el contacto y domicilio se reutilizan del footer.
 

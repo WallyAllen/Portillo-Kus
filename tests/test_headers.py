@@ -51,7 +51,6 @@ class HeadersTests(unittest.TestCase):
         csp = next(l for l in self.rules['/*'] if l.startswith('Content-Security-Policy:'))
         script_src = re.search(r"script-src ([^;]*)", csp).group(1)
         self.assertNotIn("'unsafe-inline'", script_src)
-        self.assertNotIn('umami', csp)  # sin UMAMI_ID no hay terceros
         for page in self.dist.rglob('*.html'):
             html = page.read_text(encoding='utf-8')
             for attrs, body in re.findall(r'<script\b([^>]*)>(.*?)</script>', html, flags=re.S):
@@ -61,12 +60,10 @@ class HeadersTests(unittest.TestCase):
                 digest = base64.b64encode(hashlib.sha256(body.encode()).digest()).decode()
                 self.assertIn(f"'sha256-{digest}'", script_src, page.name)
 
-    def test_csp_adds_umami_only_when_present(self):
-        page = '<script defer src="https://cloud.umami.is/script.js" data-website-id="x"></script>'
-        with_umami = build_csp([page])
-        self.assertIn('script-src \'self\' https://cloud.umami.is', with_umami)
-        self.assertIn('connect-src \'self\' https://cloud.umami.is https://api-gateway.umami.dev', with_umami)
-        self.assertNotIn('umami', build_csp(['<p>sin medición</p>']))
+    def test_csp_allows_only_cloudflare_web_analytics(self):
+        csp = build_csp(['<p>hola</p>'])
+        self.assertIn("script-src 'self' https://static.cloudflareinsights.com;", csp)
+        self.assertIn("connect-src 'self';", csp)  # las visitas van a /cdn-cgi/rum, mismo dominio
 
     def test_images_versioned_everywhere(self):
         for page in self.dist.rglob('*.html'):
